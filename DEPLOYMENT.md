@@ -1,8 +1,11 @@
-# Подготовленная публикация
+# Публикация проекта
 
-Целевой GitHub: `mitoshmen/metu-college-site` (репозиторий ещё не создан: текущий GitHub Connector возвращает 403 на создание).
+GitHub: `mitoshmen/metu-college-site`.
 Netlify: `metu-college-site`, команда `mitoshmen`.
-Проект Netlify создан, ID: `78934265-6f2f-4189-832d-3d80b1f5bebd`.
-Адрес проекта: https://app.netlify.com/projects/metu-college-site
+Проект Netlify: `78934265-6f2f-4189-832d-3d80b1f5bebd`.
+Панель проекта: https://app.netlify.com/projects/metu-college-site
 
-Публикация и запись production-секрета требуют завершённой авторизации Netlify CLI. API интеграции вернул 403 при записи переменных. Не считайте адрес netlify.app опубликованным, пока production deploy не вернул ready и API Gemini не проверен.
+Конфигурация: `netlify.toml`. Build: `npm run build`, publish: `public`, functions: `netlify/functions`.
+В production необходимы `GEMINI_API_KEY` и `GEMINI_MODEL` в окружении Functions. Секреты не хранятся в репозитории. После изменения переменных нужна повторная публикация.
+
+Для подключения автоматических публикаций выберите этот GitHub-репозиторий и ветку `main` в Netlify Continuous deployment. Публикация считается успешной после статуса deploy `ready` и проверки `/api/gemini`.

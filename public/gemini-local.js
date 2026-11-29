@@ -3,8 +3,14 @@
 // at /api/gemini, which calls Google with the key kept in hosting secrets.
 // Nobody types a key here and the key never reaches the browser.
 (() => {
-  const dialog = document.querySelector('#assistant-dialog');
-  if (!dialog || dialog.querySelector('.gemini-panel')) return;
+  let dialog = document.querySelector('#assistant-dialog');
+  let standaloneButton = null;
+  if (!dialog) {
+    dialog=document.createElement('dialog');dialog.id='assistant-dialog';dialog.className='assistant-dialog gemini-standalone';
+    const close=document.createElement('button');close.type='button';close.textContent='×';close.className='gemini-close';close.setAttribute('aria-label','Закрыть / Close');close.addEventListener('click',()=>dialog.close());dialog.append(close);
+    standaloneButton=document.createElement('button');standaloneButton.type='button';standaloneButton.className='assistant-launch gemini-launch';standaloneButton.id='assistant-open';standaloneButton.setAttribute('aria-haspopup','dialog');standaloneButton.addEventListener('click',()=>dialog.showModal());document.body.append(dialog,standaloneButton);
+  }
+  if (dialog.querySelector('.gemini-panel')) return;
 
   // The original server-side assistant needs /api/assistant, which this build
   // does not expose: replace its panel with this one.
@@ -18,7 +24,7 @@
   const text = {
     ru: {
       title: 'ИИ-помощник Gemini',
-      ready: `Помощник прочитал ${sectionCount} разделов сайта. Спросите о специальностях, поступлении или сервисах.`,
+      ready: 'Спросите о специальностях, поступлении или сервисах колледжа.',
       working: 'Gemini читает сайт и готовит ответ…',
       you: 'Вы',
       assistant: 'Gemini',
@@ -37,7 +43,7 @@
     },
     en: {
       title: 'Gemini assistant',
-      ready: `The assistant has read ${sectionCount} site sections. Ask about programmes, admission or services.`,
+      ready: 'Ask about programmes, admission or college services.',
       working: 'Gemini is reading the site and writing an answer…',
       you: 'You',
       assistant: 'Gemini',
@@ -55,7 +61,7 @@
       noKnowledge: 'The site text did not load — please reload the page.'
     }
   };
-  text.kk = {title:'Gemini ЖИ көмекшісі',ready:`Көмекші сайттың ${sectionCount} бөлімінің ақпараты бойынша жауап береді.`,working:'Жауап дайындалып жатыр…',you:'Сіз',assistant:'Gemini',question:'Сұрағыңыз',placeholder:'Мысалы: оқуға түсу үшін қандай құжаттар керек?',send:'Сұрау',clear:'Диалогты тазарту',note:'Жауаптар сайттағы ақпаратқа негізделеді. Қабылдау шарттарын қабылдау комиссиясынан нақтылаңыз.',nokey:'Gemini сервер баптауларында әлі қосылмаған.',rate:'Сұраулар тым көп. Бір минуттан кейін қайталаңыз.',net:'Көмекшімен байланыс жоқ. Интернетті тексеріңіз.',empty:'Жауап бос. Сұрақты басқаша қойып көріңіз.',error:'Жауап алу мүмкін болмады. Қайталап көріңіз.',offline:'Көмекші жарияланған сайтта қолжетімді.',noKnowledge:'Бет жүктелмеді. Бетті жаңартыңыз.'};
+  text.kk = {title:'Gemini ЖИ көмекшісі',ready:'Мамандықтар, оқуға түсу немесе колледж сервистері туралы сұраңыз.',working:'Жауап дайындалып жатыр…',you:'Сіз',assistant:'Gemini',question:'Сұрағыңыз',placeholder:'Мысалы: оқуға түсу үшін қандай құжаттар керек?',send:'Сұрау',clear:'Диалогты тазарту',note:'Жауаптар сайттағы ақпаратқа негізделеді. Қабылдау шарттарын қабылдау комиссиясынан нақтылаңыз.',nokey:'Gemini сервер баптауларында әлі қосылмаған.',rate:'Сұраулар тым көп. Бір минуттан кейін қайталаңыз.',net:'Көмекшімен байланыс жоқ. Интернетті тексеріңіз.',empty:'Жауап бос. Сұрақты басқаша қойып көріңіз.',error:'Жауап алу мүмкін болмады. Қайталап көріңіз.',offline:'Көмекші жарияланған сайтта қолжетімді.',noKnowledge:'Бет жүктелмеді. Бетті жаңартыңыз.'};
   const t = () => text[root.lang] || text.ru;
 
   // Each state maps to a status line; the panel colours them by data-state.
@@ -98,7 +104,7 @@
 
   function paint() {
     const copy = t();
-    titleEl.textContent = copy.title;
+    titleEl.textContent = copy.title;if(standaloneButton)standaloneButton.textContent={ru:'Помощник',kk:'Көмекші',en:'Assistant'}[root.lang]||'Помощник';
     questionLabel.textContent = copy.question;
     questionEl.placeholder = copy.placeholder;
     sendButton.textContent = copy.send;

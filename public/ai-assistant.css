@@ -8,3 +8,5 @@
 @media(max-width:760px){.ai-panel h3{font-size:21px}.ai-actions{gap:12px}.ai-message{padding:15px}.ai-message p{font-size:15px}.ai-form textarea{font-size:16px}}
 .low-vision .ai-status,.low-vision .ai-message p,.low-vision .ai-note{font-size:var(--access-font)!important}.low-vision .ai-form textarea{min-height:130px!important}
 @media print{.ai-panel{display:none!important}}
+
+.gemini-standalone{width:min(580px,calc(100vw - 24px));max-height:85dvh;overflow:auto;padding:22px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:24px}.gemini-close{display:block;margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:28px}.gemini-launch{position:fixed;right:20px;bottom:24px;z-index:40;padding:12px 20px;border-radius:999px;font:inherit;cursor:pointer}@media(max-width:760px){.gemini-launch{bottom:110px}}
