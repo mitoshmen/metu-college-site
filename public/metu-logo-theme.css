@@ -1,0 +1,219 @@
+/* METU identity background + compact mobile navigation.
+   Colours are taken from the official logo: shield navy and crimson accent.
+   This block is self-contained and can be removed as one unit. */
+
+:root {
+  --metu-navy: #22386b;
+  --metu-crimson: #a81e33;
+  --metu-glow-navy: 34, 56, 107;
+  --metu-glow-crimson: 168, 30, 51;
+}
+
+/* Canvas base sits on <html> so the fixed glow can paint above it. */
+html:not(.low-vision) { background-color: #f7fafd; }
+html[data-theme='dark']:not(.low-vision) { background-color: #0b1322; }
+
+html:not(.low-vision) body,
+html:not(.low-vision) body.home-page,
+html:not(.low-vision) body.content-page,
+html:not(.low-vision) body.information-page { background: transparent !important; }
+
+/* Light theme: a clear blue wash of the logo's navy. */
+html:not(.low-vision) body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(64rem 42rem at 0% -6%, rgba(var(--metu-glow-navy), 0.12), transparent 64%),
+    radial-gradient(58rem 40rem at 40% 108%, rgba(var(--metu-glow-navy), 0.07), transparent 72%),
+    linear-gradient(180deg, rgba(var(--metu-glow-navy), 0.02), transparent 34%);
+}
+
+/* Dark theme: navy base with a restrained crimson afterglow. */
+:root[data-theme='dark'] { --metu-glow-navy: 66, 112, 190; --metu-glow-crimson: 206, 58, 84; }
+
+:root[data-theme='dark']:not(.low-vision) body::after {
+  background:
+    radial-gradient(64rem 44rem at 0% -8%, rgba(var(--metu-glow-navy), 0.5), transparent 66%),
+    radial-gradient(46rem 32rem at 104% 0%, rgba(var(--metu-glow-crimson), 0.38), transparent 62%),
+    radial-gradient(58rem 40rem at 45% 112%, rgba(var(--metu-glow-crimson), 0.24), transparent 70%),
+    linear-gradient(180deg, rgba(var(--metu-glow-crimson), 0.1), transparent 30%);
+}
+
+/* Bring dark surfaces from violet to the logo's navy family. */
+:root[data-theme='dark'] {
+  --theme-bg: #0b1322;
+  --theme-wash: #15202e;
+  --theme-surface: #141d2a;
+  --theme-soft: #1a2432;
+  --theme-line: #2a3746;
+  --theme-ink: #eff3fa;
+  --theme-muted: #b7c1d0;
+  --theme-accent: #f2959f;
+}
+
+/* Dark header: a lighter navy panel, logo without any plate behind it. */
+:root[data-theme='dark']:not(.low-vision) header {
+  background: #1b2a44 !important;
+  border-bottom-color: rgba(var(--metu-glow-crimson), 0.5);
+}
+
+/* The mark itself is dark navy, so lift it a little on the dark theme
+   instead of putting a background box behind it. */
+:root[data-theme='dark'] header .brand .college-logo {
+  filter: brightness(1.85) saturate(0.95);
+}
+
+:root[data-theme='dark'] .site-footer { background: #0f1723; border-top-color: #7c2a3a; }
+:root[data-theme='dark'] .contact { background: #182231; border-color: var(--theme-line); }
+:root[data-theme='dark'] .assistant-launch {
+  background: linear-gradient(125deg, rgba(24, 34, 48, 0.96), rgba(52, 30, 40, 0.96));
+  border-color: var(--theme-line);
+  color: var(--theme-accent);
+}
+@media (max-width: 760px) {
+  :root[data-theme='dark'] .mobile-dock {
+    background: linear-gradient(120deg, rgba(20, 29, 42, 0.94), rgba(40, 27, 36, 0.94));
+    border-color: rgba(242, 149, 159, 0.16);
+  }
+}
+
+/* Phone menu: sits flush under the header, no dead space above or below. */
+@media (max-width: 1100px) {
+  .global-menu-drawer { max-height: calc(100dvh - 92px); }
+  .global-menu-drawer .nav-group > summary { min-height: 44px; padding: 9px 0; }
+  .global-menu-drawer #nav > a { min-height: 42px; padding: 9px 0; }
+  .global-menu-drawer .nav-dropdown > a { min-height: 40px; padding: 8px 0; }
+}
+
+@media (max-width: 760px) {
+  .global-menu-drawer {
+    top: calc(76px + env(safe-area-inset-top));
+    right: 8px;
+    width: min(360px, calc(100vw - 32px));
+    height: auto !important;
+    max-height: calc(100dvh - 84px - env(safe-area-inset-top));
+    border-radius: 18px;
+  }
+  .global-menu-heading { padding: 8px 14px 6px; }
+  .global-menu-heading h2 { font-size: 1rem; }
+  .global-menu-close { width: 34px; height: 34px; font-size: 22px; }
+  body header .global-menu-drawer #nav { padding: 0 14px 6px; }
+  body header .global-menu-drawer #nav a,
+  body header .global-menu-drawer #nav summary { font-size: 0.9375rem; }
+  .global-menu-drawer .nav-group > summary { min-height: 42px; padding: 8px 0; }
+  .global-menu-drawer #nav > a { min-height: 40px; padding: 8px 0; }
+  .global-menu-drawer .nav-dropdown { padding: 0 0 2px 10px; }
+  .global-menu-drawer .nav-dropdown > a { min-height: 36px; padding: 7px 0; font-size: 0.875rem; }
+}
+
+/* Side "Навигация" sheet on phones: the same list, packed tight so it fills
+   the panel instead of leaving a wide empty gutter and tall airy rows. */
+@media (max-width: 760px) {
+  dialog.mobile-route-sheet { padding: 16px 14px 12px; }
+  .mobile-route-heading { padding: 4px 6px 8px; }
+  .mobile-route-heading h2 { font-size: 1.1875rem; }
+  .mobile-route-close { width: 34px; height: 34px; font-size: 21px; }
+  .page-route-position { padding: 0 6px 8px; }
+  .page-route-position > span { margin-bottom: 3px; font-size: 0.8125rem; }
+  .page-route-position strong { font-size: 0.9375rem; line-height: 1.35; }
+  .page-route-progress { margin-top: 9px; }
+  .mobile-route-groups { padding: 0 0 6px; }
+  .mobile-route-groups section { margin: 12px 0 6px; }
+  .mobile-route-groups h3 { margin: 0 0 5px; padding: 0 8px; }
+  .mobile-route-groups a,
+  .mobile-route-groups .mobile-route-catalog,
+  .mobile-route-groups .mobile-route-compare {
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .mobile-route-groups.page-route-list a {
+    min-height: 0;
+    margin-left: 8px;
+    padding: 9px 6px 9px 18px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .page-route-list a::before { top: 17px; }
+}
+
+/* Smoothness layer: soft page scrolling, gentle colour fades and quiet
+   press feedback. Everything is skipped for reduced motion / low vision. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.low-vision) {
+    scroll-behavior: smooth;
+    transition: background-color 0.35s ease;
+  }
+  html:not(.low-vision) body,
+  html:not(.low-vision) header,
+  html:not(.low-vision) .site-footer,
+  html:not(.low-vision) .mobile-dock {
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+  /* Anchors stop below the sticky header instead of under it. */
+  :target,
+  main[id],
+  section[id],
+  h2[id],
+  h3[id] {
+    scroll-margin-top: 96px;
+  }
+  /* Phones: no grey tap flash, a small press-in on cards and buttons. */
+  @media (hover: none) {
+    a,
+    button,
+    summary {
+      -webkit-tap-highlight-color: transparent;
+    }
+    .program:active,
+    .news-card:active,
+    .home-course:active,
+    .fact-card:active,
+    .btn:active {
+      transform: scale(0.988);
+      transition: transform 0.12s ease-out;
+    }
+  }
+}
+
+/* Smooth <details> unfolding where the browser supports it. */
+/* Gemini assistant: the chat lives inside the assistant dialog and asks the
+   site worker (/api/gemini) for answers; the Gemini key stays in host secrets. */
+.gemini-panel {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 26px;
+}
+.gemini-panel[data-state='busy'] .gemini-status { color: var(--brand-blue); }
+.gemini-panel[data-state='rate'] .gemini-status,
+.gemini-panel[data-state='net'] .gemini-status,
+.gemini-panel[data-state='empty'] .gemini-status,
+.gemini-panel[data-state='error'] .gemini-status,
+.gemini-panel[data-state='nokey'] .gemini-status,
+.gemini-panel[data-state='offline'] .gemini-status,
+.gemini-panel[data-state='noKnowledge'] .gemini-status { color: #c22b3f; }
+:root[data-theme='dark'] .gemini-panel[data-state='busy'] .gemini-status { color: #9dc0f5; }
+:root[data-theme='dark'] .gemini-panel[data-state='rate'] .gemini-status,
+:root[data-theme='dark'] .gemini-panel[data-state='net'] .gemini-status,
+:root[data-theme='dark'] .gemini-panel[data-state='empty'] .gemini-status,
+:root[data-theme='dark'] .gemini-panel[data-state='error'] .gemini-status,
+:root[data-theme='dark'] .gemini-panel[data-state='nokey'] .gemini-status,
+:root[data-theme='dark'] .gemini-panel[data-state='offline'] .gemini-status,
+:root[data-theme='dark'] .gemini-panel[data-state='noKnowledge'] .gemini-status { color: var(--theme-accent); }
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.low-vision) { interpolate-size: allow-keywords; }
+    :root:not(.low-vision) details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 0.3s cubic-bezier(0.2, 0.65, 0.25, 1), content-visibility 0.3s allow-discrete;
+    }
+    :root:not(.low-vision) details[open]::details-content { block-size: auto; }
+  }
+}

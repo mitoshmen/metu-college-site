@@ -1,0 +1,34 @@
+// Contextual navigation: this document only. Global destinations live in the header menu.
+(()=>{
+ const main=document.querySelector('main');if(!main)return;
+ const root=document.documentElement,mobile=matchMedia('(max-width:760px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const copy={ru:{tab:'Разделы этой страницы',title:'Направление',now:'Сейчас',position:'Положение на странице',close:'Закрыть навигацию',intro:'Знакомство с колледжем'},kk:{tab:'Осы беттің бөлімдері',title:'Бағыт',now:'Қазір',position:'Беттегі орын',close:'Навигацияны жабу',intro:'Колледжбен танысу'},en:{tab:'Sections on this page',title:'Direction',now:'You are here',position:'Page position',close:'Close page navigation',intro:'Meet the college'}};
+ const words=()=>copy[root.lang]||copy.ru;
+ const tab=document.createElement('button');tab.type='button';tab.className='mobile-route-tab';tab.dataset.noTranslate='';tab.setAttribute('aria-controls','mobile-route-sheet');tab.setAttribute('aria-haspopup','dialog');tab.setAttribute('aria-expanded','false');tab.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg><span></span>';
+ const sheet=document.createElement('dialog');sheet.id='mobile-route-sheet';sheet.className='mobile-route-sheet';sheet.dataset.noTranslate='';sheet.setAttribute('aria-labelledby','mobile-route-title');sheet.innerHTML='<div class="mobile-route-heading"><h2 id="mobile-route-title"></h2><button type="button" class="mobile-route-close"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="page-route-position"><span></span><strong></strong><div class="page-route-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><nav class="mobile-route-groups page-route-list"></nav>';
+ document.body.append(tab,sheet);
+ let entries=[],serial=0,current=-1,scheduled=false,pendingRebuild=false,restoreFocus=true,progress=-1,headerSize=-1;
+ function visible(h){return !h.closest('[hidden],.tool-support,details:not([open]),.detail-aside')&&!h.closest('.tool-documents .steps')&&!(mobile.matches&&h.closest('.tool-commission .commission-questions'))}
+ function collect(){
+  const home=document.body.classList.contains('home-page');
+  const candidates=home?[...main.querySelectorAll(':scope>section')].map(s=>{const h=s.querySelector('h1,h2,strong');return{node:h,heading:h,intro:s.classList.contains('hero')}}):[...main.querySelectorAll('h2,h3')].map(h=>({node:h,heading:h}));
+  entries=candidates.filter(x=>x.node&&x.heading&&visible(x.node)&&x.heading.textContent.trim()).map(x=>{if(!x.node.id)x.node.id='metu-section-'+(++serial);if(!x.node.classList.contains('page-route-target'))x.node.classList.add('page-route-target');return{node:x.node,label:x.intro?words().intro:x.heading.textContent.replace(/\s+/g,' ').trim()}});
+  const t=words();tab.querySelector('span').textContent=t.tab;tab.setAttribute('aria-label',t.tab);sheet.querySelector('h2').textContent=t.title;sheet.querySelector('.mobile-route-close').setAttribute('aria-label',t.close);sheet.querySelector('.page-route-position>span').textContent=t.now;sheet.querySelector('[role=progressbar]').setAttribute('aria-label',t.position);
+  const list=sheet.querySelector('nav');list.setAttribute('aria-label',t.tab);list.replaceChildren();
+  for(const item of entries){const a=document.createElement('a');a.href='#'+item.node.id;a.textContent=item.label;list.append(a)}
+  current=-1;update();sync();
+ }
+ function update(){
+  const height=document.querySelector('header')?.getBoundingClientRect().height||88;if(height!==headerSize){headerSize=height;root.style.setProperty('--page-route-header',height+'px')}const offset=height+32;let next=0;entries.forEach((item,i)=>{if(item.node.getBoundingClientRect().top<=offset)next=i});
+  if(next!==current){current=next;sheet.querySelector('.page-route-position strong').textContent=entries[next]?.label||'';sheet.querySelectorAll('nav a').forEach((a,i)=>{if(i===next)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+  const total=Math.max(0,document.documentElement.scrollHeight-innerHeight),value=total?Math.round(Math.max(0,Math.min(1,scrollY/total))*100):0;
+  if(value!==progress){progress=value;sheet.querySelector('[role=progressbar]').setAttribute('aria-valuenow',String(value));sheet.querySelector('.page-route-progress i').style.width=value+'%'}
+ }
+ function close(navigation=false){restoreFocus=!navigation;if(sheet.open)sheet.close();tab.setAttribute('aria-expanded','false')}
+ function sync(){tab.hidden=!mobile.matches||entries.length<2;if(tab.hidden)close(true)}
+ tab.addEventListener('click',()=>{collect();if(tab.hidden||sheet.open)return;window.dispatchEvent(new Event('metu-page-navigation-open'));restoreFocus=true;sheet.showModal();tab.setAttribute('aria-expanded','true');sheet.querySelector('.mobile-route-close').focus({preventScroll:true})});
+ sheet.querySelector('.mobile-route-close').onclick=()=>close();sheet.addEventListener('close',()=>{tab.setAttribute('aria-expanded','false');if(restoreFocus&&!tab.hidden)tab.focus({preventScroll:true})});sheet.addEventListener('cancel',()=>{restoreFocus=true;tab.setAttribute('aria-expanded','false')});
+ sheet.addEventListener('click',e=>{const a=e.target.closest('nav a');if(a){e.preventDefault();const target=entries.find(x=>x.node.id===a.hash.slice(1))?.node;if(!target)return;close(true);const url=new URL(location.href);url.hash=target.id;history.replaceState(null,'',url);if(!target.hasAttribute('tabindex')){target.setAttribute('tabindex','-1');target.addEventListener('blur',()=>target.removeAttribute('tabindex'),{once:true})}target.focus({preventScroll:true});target.scrollIntoView({behavior:reduced.matches||root.classList.contains('low-vision')?'auto':'smooth',block:'start'});update()}else if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
+ function schedule(rebuild=false){pendingRebuild=pendingRebuild||rebuild;if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;const rebuildNow=pendingRebuild;pendingRebuild=false;if(rebuildNow)collect();else update()})}
+ window.addEventListener('scroll',()=>schedule(),{passive:true});window.addEventListener('metu-global-menu-open',()=>close(true));mobile.addEventListener?.('change',()=>collect());new MutationObserver(()=>schedule(true)).observe(main,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open']});new MutationObserver(()=>schedule(true)).observe(root,{attributes:true,attributeFilter:['lang']});collect();
+})();

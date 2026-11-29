@@ -1,0 +1,1 @@
+(()=>{const root=document.documentElement;document.addEventListener('pointerdown',()=>{root.dataset.inputMode='pointer'},{capture:true,passive:true});document.addEventListener('keydown',e=>{if(['Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key))root.dataset.inputMode='keyboard'},{capture:true});})();

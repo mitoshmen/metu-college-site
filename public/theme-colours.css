@@ -1,0 +1,20 @@
+/* Theme colours mirrored from the verified METU Figma palette. */
+:root{--theme-bg:#F5F8FF;--theme-wash:#EAF1FC;--theme-surface:#FFFFFF;--theme-soft:#F0F5FE;--theme-ink:#172B48;--theme-muted:#5E6E84;--theme-line:#DCE5F3;--theme-accent:#214F91;}
+:root[data-theme=dark]{--theme-bg:#13141C;--theme-wash:#281A24;--theme-surface:#1B1D29;--theme-soft:#24212D;--theme-ink:#F0EDF3;--theme-muted:#B9B2C1;--theme-line:#38303F;--theme-accent:#F09AA8;}
+
+:root,:root[data-theme=light],:root[data-theme=dark]{--page:var(--theme-bg);--surface:var(--theme-surface);--ink:var(--theme-ink);--muted:var(--theme-muted);--line:var(--theme-line);--cream:var(--theme-soft);--lavender:var(--theme-soft)}
+:root:not([data-theme=dark]) #main{background:radial-gradient(ellipse 85% 12% at 0 0,rgba(33,79,145,.045),transparent 85%),linear-gradient(180deg,var(--theme-bg),#fff 35%,var(--theme-bg))}
+:root:not([data-theme=dark]) .information-page{background:linear-gradient(135deg,var(--theme-wash),var(--theme-bg) 58%,#f9fbff)}
+:root:not([data-theme=dark]) header{background:rgba(248,251,255,.95);border-bottom-color:var(--theme-line)}
+:root[data-theme=dark] #main{background:radial-gradient(ellipse 90% 13% at 100% 0,rgba(179,38,56,.11),transparent 85%),radial-gradient(ellipse 80% 15% at 0 55%,rgba(179,38,56,.045),transparent 85%),var(--theme-bg)}
+:root[data-theme=dark] .information-page{background:linear-gradient(135deg,var(--theme-wash),var(--theme-bg) 45%,#17151e)}
+:root[data-theme=dark] header{background:rgba(27,29,41,.95);border-bottom-color:var(--theme-line)}
+:root[data-theme=dark] .nav-dropdown{background:var(--theme-surface);border-color:var(--theme-line)}
+:root[data-theme=dark] .contact{background:#24202c;border:1px solid var(--theme-line)}
+:root[data-theme=dark] .site-footer{background:#151720;border-top-color:#8f3545}
+:root[data-theme=dark] .assistant-launch{background:linear-gradient(125deg,rgba(36,33,45,.96),rgba(55,32,44,.96));border-color:var(--theme-line);color:var(--theme-accent)}
+@media(max-width:760px){
+ :root:not([data-theme=dark]) .mobile-dock{background:linear-gradient(120deg,rgba(234,241,252,.92),rgba(255,255,255,.86));border-color:rgba(255,255,255,.95)}
+ :root[data-theme=dark] .mobile-dock{background:linear-gradient(120deg,rgba(27,29,41,.94),rgba(45,29,40,.94));border-color:rgba(240,154,168,.16)}
+}
+@media(prefers-reduced-transparency:reduce){header,.mobile-dock,.assistant-launch{background:var(--surface)!important}}
