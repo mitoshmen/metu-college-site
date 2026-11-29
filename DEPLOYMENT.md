@@ -1,11 +1,13 @@
-# Публикация проекта
+# Состояние публикации
 
-GitHub: `mitoshmen/metu-college-site`.
-Netlify: `metu-college-site`, команда `mitoshmen`.
-Проект Netlify: `78934265-6f2f-4189-832d-3d80b1f5bebd`.
-Панель проекта: https://app.netlify.com/projects/metu-college-site
+Netlify: https://metu-college-site.netlify.app
+Команда: `mitoshmen`. Проект: `78934265-6f2f-4189-832d-3d80b1f5bebd`.
+Production deploy: `6b0c6c5cbc8439b6a3f830d2`, опубликован успешно.
 
-Конфигурация: `netlify.toml`. Build: `npm run build`, publish: `public`, functions: `netlify/functions`.
-В production необходимы `GEMINI_API_KEY` и `GEMINI_MODEL` в окружении Functions. Секреты не хранятся в репозитории. После изменения переменных нужна повторная публикация.
+Проверено после публикации: главная страница 200, страница специальности 200, GET /api/gemini сообщает ready=true, реальный POST /api/gemini вернул ответ и ссылки на страницы приёмной комиссии и контактов.
 
-Для подключения автоматических публикаций выберите этот GitHub-репозиторий и ветку `main` в Netlify Continuous deployment. Публикация считается успешной после статуса deploy `ready` и проверки `/api/gemini`.
+GitHub-репозиторий `mitoshmen/metu-college-site` пока не создан: и GitHub Connector, и повторная CLI-авторизация возвращают HTTP 403 Resource not accessible by integration на создание репозитория. Код закоммичен локально в main; после создания пустого репозитория его можно загрузить без изменения сайта.
+
+Netlify использует ручную публикацию, Git Continuous deployment ещё не подключён. Конфигурация готова в netlify.toml. Для автоматических публикаций нужно подключить репозиторий и main в настройках проекта Netlify.
+
+Ключ Gemini хранится в переменной Netlify production. На бесплатном тарифе используется стандартная приватная переменная окружения: отдельные области и совместимый с ними Secrets Controller недоступны без смены тарифа. Ключ не включается в Git, архив или public/.
