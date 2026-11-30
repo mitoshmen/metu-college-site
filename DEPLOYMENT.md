@@ -2,7 +2,7 @@
 
 Netlify: https://metu-college-site.netlify.app
 Команда: `mitoshmen`. Проект: `78934265-6f2f-4189-832d-3d80b1f5bebd`.
-Production deploy: `6b0c6c5cbc8439b6a3f830d2`, опубликован успешно.
+Production deploy: `6b0d4011c1aa658ea2943c92`, опубликован успешно.
 
 Проверено после публикации: главная страница 200, страница специальности 200, GET /api/gemini сообщает ready=true, реальный POST /api/gemini вернул ответ и ссылки на страницы приёмной комиссии и контактов.
 
@@ -12,3 +12,5 @@ GitHub: https://github.com/mitoshmen/metu-college-site
 Netlify использует ручную публикацию, Git Continuous deployment ещё не подключён. Конфигурация готова в netlify.toml. Для автоматических публикаций нужно подключить репозиторий и main в настройках проекта Netlify.
 
 Ключ Gemini хранится в переменной Netlify production. На бесплатном тарифе используется стандартная приватная переменная окружения: отдельные области и совместимый с ними Secrets Controller недоступны без смены тарифа. Ключ не включается в Git, архив или public/.
+
+30.11.2026: плашка «Powered by Netlify» отключена настройкой проекта `built_with_badge_enabled=false`. Перепубликация файлов для этой настройки не требуется.
