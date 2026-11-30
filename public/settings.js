@@ -13,3 +13,7 @@ applyLanguage();
 Object.assign(enTranslations,{'Кампус METU':'METU campus','Кампус METU. Фотография из материалов колледжа.':'METU campus. Photo from the college materials.','Студенты колледжа METU в учебной аудитории':'METU College students in a classroom'});
 Object.assign(kkTranslations,{'Кампус METU':'METU кампусы','Кампус METU. Фотография из материалов колледжа.':'METU кампусы. Колледж материалдарындағы фотосурет.','Студенты колледжа METU в учебной аудитории':'METU колледжінің студенттері оқу аудиториясында'});
 applyLanguage();
+
+Object.assign(enTranslations,{"ПОДДЕРЖКА": "SUPPORT", "Учебная и психологическая поддержка": "Academic and psychological support", "Для связи со специалистами используйте общий служебный адрес колледжа.": "Contact the specialists through the college’s general office email.", "Заместитель директора по учебно-производственной работе": "Deputy Director for academic and practical training"});
+Object.assign(kkTranslations,{"ПОДДЕРЖКА": "ҚОЛДАУ", "Учебная и психологическая поддержка": "Оқу және психологиялық қолдау", "Для связи со специалистами используйте общий служебный адрес колледжа.": "Мамандармен байланысу үшін колледждің жалпы қызметтік email мекенжайын пайдаланыңыз.", "Заместитель директора по учебно-производственной работе": "Директордың оқу-өндірістік жұмыс жөніндегі орынбасары"});
+applyLanguage();
