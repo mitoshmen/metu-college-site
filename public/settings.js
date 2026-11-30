@@ -9,3 +9,7 @@ const languageObserver=new MutationObserver(()=>applyLanguage());document.queryS
 const themeButton=document.querySelector('#theme-toggle');function updateThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeButton.textContent=dark?'☀':'☾';themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',dark?'Светлая тема':'Тёмная тема')}
 themeButton.onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';preferencesStore.set('metu-theme',dark?'dark':'light');updateThemeButton();applyLanguage()};updateThemeButton();const systemTheme=matchMedia('(prefers-color-scheme: dark)');systemTheme.addEventListener('change',e=>{if(!preferencesStore.get('metu-theme','')){document.documentElement.dataset.theme=e.matches?'dark':'light';updateThemeButton();applyLanguage()}});
 applyLanguage();
+
+Object.assign(enTranslations,{'Кампус METU':'METU campus','Кампус METU. Фотография из материалов колледжа.':'METU campus. Photo from the college materials.','Студенты колледжа METU в учебной аудитории':'METU College students in a classroom'});
+Object.assign(kkTranslations,{'Кампус METU':'METU кампусы','Кампус METU. Фотография из материалов колледжа.':'METU кампусы. Колледж материалдарындағы фотосурет.','Студенты колледжа METU в учебной аудитории':'METU колледжінің студенттері оқу аудиториясында'});
+applyLanguage();
